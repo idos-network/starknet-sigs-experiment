@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ready Wallet Connection</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Ready Wallet Connection</h1>
+      <div id="wallet-status">
+        <p id="connection-status">Not connected</p>
+        <p id="account-address"></p>
+      </div>
+      <button id="connect-btn">Connect Ready Wallet</button>
+      <button id="disconnect-btn" style="display: none;">Disconnect</button>
+      
+      <div id="signing-section" style="display: none;">
+        <h2>Sign Message</h2>
+        <div class="input-group">
+          <input type="text" id="message-input" placeholder="Enter message to sign..." />
+          <button id="sign-btn">Sign Message</button>
+        </div>
+        <div id="signature-result">
+          <h3>Signature Result</h3>
+          <pre id="signature-output"></pre>
+        </div>
+      </div>
+      
+      <div id="verification-section" style="display: none;">
+        <h2>Verify Signature</h2>
+        <div class="verification-inputs">
+          <div class="input-row">
+            <label for="verify-message">Message:</label>
+            <input type="text" id="verify-message" placeholder="Original message that was signed..." />
+          </div>
+          <div class="input-row">
+            <label for="verify-signature">Signature:</label>
+            <textarea id="verify-signature" placeholder="Paste signature array (e.g., [&quot;0x123...&quot;, &quot;0x456...&quot;])"></textarea>
+          </div>
+          <div class="input-row">
+            <label for="verify-address">Account:</label>
+            <input type="text" id="verify-address" placeholder="Account address (leave empty to use connected account)" />
+          </div>
+          <div class="input-row">
+            <label for="verify-pubkey">Public Key (optional):</label>
+            <input type="text" id="verify-pubkey" placeholder="For standard accounts without deployed contracts" />
+          </div>
+          <button id="verify-btn">Verify Signature</button>
+        </div>
+        <div id="verification-result">
+          <h3>Verification Result</h3>
+          <div id="verification-output"></div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
